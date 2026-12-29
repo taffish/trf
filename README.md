@@ -1,28 +1,37 @@
-# trf
+# Tandem Repeats Finder
 
-TAFFISH wrapper for [Tandem Repeats Finder](https://github.com/Benson-Genomics-Lab/TRF),
-the TRF command-line program for detecting tandem repeats in DNA FASTA
-sequences.
+Tandem Repeats Finder detects tandem repeats in DNA sequences and can return a masked FASTA file.
 
-This app packages upstream TRF `v4.09.1` as `trf 4.09.1-r1`. The default
-TAFFISH command runs the upstream `trf` executable directly, and command mode
-remains enabled so the same image can also be inspected explicitly with
-`taf-trf trf ...`. Because TRF's normal first argument is a FASTA filename, use
-explicit command mode for ordinary analysis calls.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Package metadata:
+**TAFFISH Tool** · `trf` · `4.09.1-r1` · [Upstream](https://tandem.bu.edu/trf/trf.html) · [TAFFISH Hub](https://taffish.github.io/en/apps/trf/4.09.1-r1/)
 
-```text
-name: trf
-command: taf-trf
-version: 4.09.1-r1
-kind: tool
-image: ghcr.io/taffish/trf:4.09.1-r1
-upstream release: v4.09.1
-upstream runtime banner: Tandem Repeats Finder, Version 4.09
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install trf 4.09.1-r1
 ```
 
 ## Quick Start
+
+Use `input.fa` in a fresh writable directory. Ordinary TRF file mode can return a nonzero status after writing results.
+
+```sh
+taf-trf-v4.09.1-r1 trf input.fa 2 7 7 80 10 50 500
+```
+
+Check the actual HTML outputs before interpreting the exit status.
+
+## Usage
+
+### Additional examples
 
 Show the TAFFISH package version:
 
@@ -62,7 +71,7 @@ Pipe FASTA input through TRF in `-ngs` mode:
 cat input.fa | taf-trf trf - 2 7 7 80 10 50 500 -ngs > repeats.dat
 ```
 
-## TRF Arguments
+### TRF Arguments
 
 The upstream positional form is:
 
@@ -82,7 +91,7 @@ Common options:
 -ngs      compact .dat output to stdout; supports File=- for stdin
 ```
 
-## Wrapper Notes
+### Wrapper Notes
 
 The TAFFISH wrapper reserves `-h`, `--help`, `-v`, `--version`, `--compile`, and
 `--` for wrapper-level behavior. With `command_mode=true`, a first non-option
@@ -106,7 +115,17 @@ TRF does not provide a conventional standalone `--help` command. Running it
 without enough positional arguments prints the upstream usage text and exits
 non-zero.
 
-## Outputs
+### TAFFISH help
+
+```sh
+taf-trf-v4.09.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/trf/4.09.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Outputs
 
 By default, TRF writes HTML reports next to the input file. Depending on
 options, it can also write:
@@ -123,7 +142,39 @@ after writing valid output files. The `-ngs` mode is the upstream-documented
 mode that returns 0 on success. For scripted file-output runs, check the
 expected output files as well as the exit status.
 
-## Container Contents
+## Technical Details
+
+Release: [v4.09.1-r1](https://github.com/taffish/trf/tree/v4.09.1-r1) · [Package manifest](https://github.com/taffish/trf/blob/6735cd59e4c10c1d978dc22b3de86e7b8e70a188/taffish.toml) · Image: `ghcr.io/taffish/trf:4.09.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [Tandem Repeats Finder](https://github.com/Benson-Genomics-Lab/TRF),
+the TRF command-line program for detecting tandem repeats in DNA FASTA
+sequences.
+
+This app packages upstream TRF `v4.09.1` as `trf 4.09.1-r1`. The default
+TAFFISH command runs the upstream `trf` executable directly, and command mode
+remains enabled so the same image can also be inspected explicitly with
+`taf-trf trf ...`. Because TRF's normal first argument is a FASTA filename, use
+explicit command mode for ordinary analysis calls.
+
+Package metadata:
+
+```text
+name: trf
+command: taf-trf
+version: 4.09.1-r1
+kind: tool
+image: ghcr.io/taffish/trf:4.09.1-r1
+upstream release: v4.09.1
+upstream runtime banner: Tandem Repeats Finder, Version 4.09
+```
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
 
 The image contains:
 
@@ -137,7 +188,10 @@ No external aligners, genome indexes, databases, plotting tools, or helper
 executables are required by TRF at runtime. Prepare FASTA inputs outside this
 app and pass them directly to `taf-trf`.
 
-## Build Notes
+</details>
+
+<details>
+<summary>Build Notes</summary>
 
 The Dockerfile builds from the upstream `v4.09.1` Git tag and verifies commit
 `8c4af0f32ca1da631d7b8ac1da35486d7a122e23`. The binary is compiled from source
@@ -155,7 +209,10 @@ package metadata also contains `4.10.0-rc.2`, but the TRF runtime banner and
 source `versionstring` report `Version 4.09`; the package version follows the
 official release tag `v4.09.1`.
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The package smoke checks are self-contained and offline. They verify:
 
@@ -172,7 +229,27 @@ default HTML report creation
 Smoke tests validate the container, command surface, and small functional paths.
 They do not replace full biological validation on production genome datasets.
 
-## Upstream
+</details>
+
+<details>
+<summary>Maintainer Commands</summary>
+
+```sh
+taf check
+taf build
+docker build -t ghcr.io/taffish/trf:4.09.1-r1 -f docker/Dockerfile .
+taf publish --release --dry-run
+```
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: AGPL-3.0-or-later.
+
+### Upstream
 
 - Project: Tandem Repeats Finder
 - Source: <https://github.com/Benson-Genomics-Lab/TRF>
@@ -183,16 +260,11 @@ They do not replace full biological validation on production genome datasets.
 - DOI: <https://doi.org/10.1093/nar/27.2.573>
 - PMID: <https://pubmed.ncbi.nlm.nih.gov/9862982/>
 
-## Maintainer Commands
-
-```sh
-taf check
-taf build
-docker build -t ghcr.io/taffish/trf:4.09.1-r1 -f docker/Dockerfile .
-taf publish --release --dry-run
-```
-
-## License
+### License
 
 The TAFFISH packaging files are licensed under Apache-2.0. Upstream TRF is
 distributed under the GNU Affero General Public License v3.0 or later.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
