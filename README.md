@@ -8,6 +8,10 @@ Tandem Repeats Finder detects tandem repeats in DNA sequences and can return a m
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Tandem Repeats Finder 4.09.1 provides `trf` for DNA FASTA input. Its banner reports `4.09`, and file-output modes can return a nonzero status after writing valid results.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
