@@ -2,9 +2,14 @@
 
 Tandem Repeats Finder detects tandem repeats in DNA sequences and can return a masked FASTA file.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Tandem Repeats Finder is developed by the [Tandem Repeats Finder project](https://tandem.bu.edu/trf/trf.html). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `trf` · `4.09.1-r1` · [Upstream](https://tandem.bu.edu/trf/trf.html) · [TAFFISH Hub](https://taffish.github.io/en/apps/trf/4.09.1-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `trf` · `4.09.1-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/trf/4.09.1-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/trf) and [GHCR](https://github.com/taffish/trf/pkgs/container/trf).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
