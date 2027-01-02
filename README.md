@@ -8,7 +8,7 @@ Tandem Repeats Finder is developed by the [Tandem Repeats Finder project](https:
 
 **TAFFISH Tool** · `trf` · `4.09.1-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/trf/4.09.1-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/trf/4.09.1-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/trf) and [GHCR](https://github.com/taffish/trf/pkgs/container/trf).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
